@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Nexus | Креативное Digital Агентство</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899',
+                        dark: '#0f172a',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient': 'gradient 15s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        gradient: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-dark text-slate-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="fixed w-5 h-5 bg-primary rounded-full pointer-events-none z-50 mix-blend-difference transition-transform duration-100 hidden md:block"></div>
+    <div id="cursor-follower" class="fixed w-8 h-8 border border-primary rounded-full pointer-events-none z-50 mix-blend-difference transition-transform duration-300 hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                        <i data-lucide="hexagon" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight">Nexus</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-medium hover:text-primary transition-colors">О нас</a>
+                    <a href="#services" class="text-sm font-medium hover:text-primary transition-colors">Услуги</a>
+                    <a href="#portfolio" class="text-sm font-medium hover:text-primary transition-colors">Портфолио</a>
+                    <a href="#contact" class="text-sm font-medium hover:text-primary transition-colors">Контакты</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <button class="md:hidden p-2" id="mobile-menu-btn">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-dark/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#about" class="block px-3 py-2 text-base font-medium hover:text-primary">О нас</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium hover:text-primary">Услуги</a>
+                <a href="#portfolio" class="block px-3 py-2 text-base font-medium hover:text-primary">Портфолио</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium hover:text-primary">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-purple-900/20 dark:to-slate-900 animate-gradient bg-[length:400%_400%]"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-accent/20 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 mb-8 fade-in">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-sm font-medium">Доступны для новых проектов</span>
+            </div>
+            
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight fade-in">
+                Создаем <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">цифровое</span><br>
+                будущее
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 fade-in delay-200">
+                Мы объединяем дизайн, технологии и стратегию для создания уникальных цифровых продуктов, которые выделяют ваш бренд
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in delay-300">
+                <a href="#contact" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                    Начать проект
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#portfolio" class="px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold rounded-full hover:shadow-lg transition-all duration-300">
+                    Смотреть работы
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-4xl mx-auto fade-in delay-400">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold font-display text-primary">150+</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Проектов</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold font-display text-secondary">50+</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Клиентов</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold font-display text-accent">5+</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Лет опыта</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold font-display text-primary">100%</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Удовлетворенность</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-slate-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://static.photos/office/800x600/42" alt="Our Team" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="font-display font-bold text-2xl">Команда мечтателей</p>
+                            <p class="text-sm opacity-90">и создателей</p>
+                        </div>
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-primary to-secondary rounded-3xl -z-10 opacity-20"></div>
+                </div>
+                
+                <div class="reveal delay-200">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                        Мы превращаем идеи в <span class="text-primary">реальность</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-6 leading-relaxed">
+                        Digital Nexus — это команда увлеченных дизайнеров, разработчиков и стратегов. Мы верим, что отличный дизайн решает бизнес-задачи и создает эмоциональную связь между брендом и аудиторией.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed">
+                        Наш подход основан на глубоком понимании пользовательского опыта, современных технологиях и креативном мышлении. Мы не просто создаем сайты — мы создаем цифровые впечатления.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-full shadow-sm border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span class="text-sm font-medium">UX/UI Дизайн</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-full shadow-sm border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span class="text-sm font-medium">Веб-разработка</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-full shadow-sm border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span class="text-sm font-medium">Брендинг</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-100/50 dark:bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Наши услуги</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Комплексные решения для вашего цифрового присутствия</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="layout" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Веб-дизайн</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Создаем уникальные, запоминающиеся интерфейсы, которые привлекают внимание и обеспечивают лучший пользовательский опыт.
+                    </p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 reveal delay-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="code-2" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Разработка</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Современные технологии, чистый код, высокая производительность. От лендингов до сложных веб-приложений.
+                    </p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 reveal delay-200">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent to-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Мобильные приложения</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Нативные и кроссплатформенные решения для iOS и Android, которые пользователи любят.
+                    </p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="palette" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Брендинг</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Разработка айдентики, логотипов, гайдлайнов. Создаем узнаваемые бренды с сильной визуальной системой.
+                    </p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="group p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 reveal delay-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-secondary to-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Digital Marketing</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        SEO, SMM, контент-стратегия и реклама. Привлекаем целевую аудиторию и увеличиваем конверсию.
+                    </p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="group p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 reveal delay-200">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="box" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">3D & Motion</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        3D моделирование, анимация, motion-дизайн. Добавляем глубину и динамику в ваши проекты.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Избранные работы</h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-xl">Каждый проект — это история успеха наших клиентов</p>
+                </div>
+                <button class="px-6 py-3 border border-slate-300 dark:border-slate-600 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+                    Смотреть все проекты
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer reveal">
+                    <img src="https://static.photos/technology/640x800/1" alt="Project 1" class="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-primary text-sm font-medium mb-2">Веб-дизайн</span>
+                        <h3 class="text-white font-display text-2xl font-bold mb-2">Fintech App</h3>
+                        <p class="text-white/80 text-sm">Мобильное приложение для управления финансами</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer reveal delay-100">
+                    <img src="https://static.photos/minimal/640x800/2" alt="Project 2" class="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-secondary text-sm font-medium mb-2">Брендинг</span>
+                        <h3 class="text-white font-display text-2xl font-bold mb-2">Eco Store</h3>
+                        <p class="text-white/80 text-sm">Айдентика для экологического магазина</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer reveal delay-200">
+                    <img src="https://static.photos/workspace/640x800/3" alt="Project 3" class="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-accent text-sm font-medium mb-2">Разработка</span>
+                        <h3 class="text-white font-display text-2xl font-bold mb-2">Cloud Platform</h3>
+                        <p class="text-white/80 text-sm">SaaS платформа для управления проектами</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer reveal">
+                    <img src="https://static.photos/abstract/640x800/4" alt="Project 4" class="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-primary text-sm font-medium mb-2">3D Дизайн</span>
+                        <h3 class="text-white font-display text-2xl font-bold mb-2">NFT Collection</h3>
+                        <p class="text-white/80 text-sm">3D арт для NFT коллекции</p>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer reveal delay-100">
+                    <img src="https://static.photos/people/640x800/5" alt="Project 5" class="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-secondary text-sm font-medium mb-2">Маркетинг</span>
+                        <h3 class="text-white font-display text-2xl font-bold mb-2">Beauty Brand</h3>
+                        <p class="text-white/80 text-sm">Комплексный digital-маркетинг</p>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer reveal delay-200">
+                    <img src="https://static.photos/indoor/640x800/6" alt="Project 6" class="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-accent text-sm font-medium mb-2">E-commerce</span>
+                        <h3 class="text-white font-display text-2xl font-bold mb-2">Fashion Store</h3>
+                        <p class="text-white/80 text-sm">Интернет-магазин одежды премиум класса</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gradient-to-br from-slate-100 to-white dark:from-slate-900 dark:to-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Давайте создадим<br>что-то <span class="text-primary">крутое</span></h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-8">
+                        Готовы начать новый проект? Или хотите узнать больше о наших услугах? Напишите нам, и мы свяжемся с вами в ближайшее время.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Email</p>
+                                <p class="font-medium">hello@nexus.agency</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-secondary/10 dark:bg-secondary/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-secondary"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Телефон</p>
+                                <p class="font-medium">+7 (999) 123-45-67</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-accent/10 dark:bg-accent/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Адрес</p>
+                                <p class="font-medium">Москва, Цифровой проспект 42</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-10 h-10 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-shadow border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-shadow border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-shadow border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-shadow border border-slate-200 dark:border-slate-700">
+                            <i data-lucide="dribbble" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 reveal delay-200">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Имя</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Ваше имя">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Тип проекта</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                                <option>Веб-дизайн</option>
+                                <option>Разработка</option>
+                                <option>Брендинг</option>
+                                <option>Маркетинг</option>
+                                <option>Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Сообщение</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none" placeholder="Расскажите о вашем проекте..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2">
+                            Отправить сообщение
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <i data-lucide="hexagon" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl">Nexus</span>
+                </div>
+                
+                <p class="text-slate-500 dark:text-slate-400 text-sm">
+                    © 2024 Digital Nexus. Все права защищены.
+                </p>
+                
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-slate-500 hover:text-primary transition-colors">Политика конфиденциальности</a>
+                    <a href="#" class="text-slate-500 hover:text-primary transition-colors">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
